@@ -1,0 +1,185 @@
+:root{
+  --accent:#25eb2f;
+  --danger:#dc2626;
+  --bg:#fff;
+  --muted:#666;
+  --focus: 3px solid rgba(37,99,235,0.2);
+}
+
+header {
+  background: var(--bg);
+  border-bottom: 1px solid #e6e6ee;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;line-height:1.4;margin:0;background:#f7f7fb;color:#111}
+.container{max-width:1100px;margin:0 auto;padding:1rem}
+.site-header{background:#fff;border-bottom:1px solid #e6e6ee;position:sticky;top:0;z-index:10}
+.site-header .container{display:flex;align-items:center;gap:1rem}
+h1{font-size:1.1rem;margin:0}
+nav{margin-left:auto;display:flex;gap:.5rem}
+.nav-btn{background:none;border:1px solid transparent;padding:.4rem .6rem;border-radius:6px;cursor:pointer}
+.nav-btn:focus{outline:none;box-shadow:var(--focus)}
+
+/* Settings Page */
+.settings-group {
+  margin-bottom: 1.5rem;
+}
+
+.settings-group h3 {
+  margin-bottom: 0.5rem;
+  color: var(--accent);
+}
+
+/* Toggle Switch */
+.toggle-switch {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.toggle-switch input {
+  display: none;
+}
+
+.slider {
+  position: relative;
+  width: 40px;
+  height: 22px;
+  background: #ccc;
+  border-radius: 22px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.slider::before {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  width: 16px;
+  height: 16px;
+  background: #fff;
+  border-radius: 50%;
+  transition: transform 0.3s;
+}
+
+input:checked + .slider {
+  background: var(--accent);
+}
+
+input:checked + .slider::before {
+  transform: translateX(18px);
+}
+
+.label-text {
+  font-size: 0.95rem;
+}
+
+/* Danger Button */
+button.danger {
+  background: #ff4747;
+  color: #fff;
+  border: none;
+}
+
+button.danger:hover {
+  background: #e53e3e;
+}
+
+[data-theme="dark"] {
+  --bg: #1e1e1e;
+  --accent: #5ca0ff;
+  color: #f2f2f2;
+  background: var(--bg);
+}
+
+[data-theme="dark"] body {
+  background: var(--bg);
+  color: #f2f2f2;
+}
+
+.skip-link{position:absolute;left:-999px;top:auto;width:1px;height:1px;overflow:hidden}
+.skip-link:focus{left:10px;top:10px;width:auto;height:auto;padding:.5rem;background:#fff;border:1px solid #ddd}
+main{padding:1rem}
+.page{background:#fff;border-radius:8px;padding:1rem;margin-bottom:1rem;box-shadow:0 1px 3px rgba(10,10,20,0.03)}
+label{display:block;margin-top:.6rem;font-weight:600;font-size:.9rem}
+input[type="text"],input[type="date"],select,input[inputmode]{width:100%;padding:.6rem;border-radius:6px;border:1px solid #ddd;margin-top:.25rem}
+.form-actions{display:flex;gap:.5rem;margin-top:1rem;flex-wrap:wrap}
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+#nav-links {
+  list-style: none;
+  margin: 0;
+  padding: 0.5rem 1rem;
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  background: var(--bg);
+}
+
+
+#nav-links li {
+  margin: 0;
+}
+
+.nav-btn {
+  background: none;
+  border: 1px solid transparent;
+  padding: 0.5rem 0.9rem;
+  border-radius: 6px;
+  font: inherit;
+  cursor: pointer;
+  color: #111;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.nav-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.nav-btn.active {
+  background: var(--accent);
+  color: #fff;
+}
+
+.nav-btn:focus {
+  outline: none;
+  box-shadow: var(--focus);
+}
+
+button{padding:.5rem .8rem;border-radius:6px;border:1px solid transparent;background:var(--accent);color:#fff;cursor:pointer}
+button.danger{background:var(--danger)}
+button:focus{outline:none;box-shadow:var(--focus)}
+.controls{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin-bottom:.8rem}
+.table-wrap{overflow:auto}
+table{width:100%;border-collapse:collapse;margin-top:.5rem}
+th,td{padding:.5rem;border-bottom:1px solid #efefef;text-align:left}
+th{background:#fbfbff;font-weight:700}
+.records button{margin-right:.3rem}
+.muted{color:var(--muted)}
+.visually-important{min-height:1.2rem}
+@media(min-width:768px){
+  .form-actions{justify-content:flex-start}
+  .chart-container{height:240px}
+}
+@media(min-width:1024px){
+  .chart-container{height:300px}
+}
+mark{background:yellow;color:#000;padding:0}

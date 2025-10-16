@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>My Student Finance Tracker</title>
+  <link rel="stylesheet" href="./styles/main.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header role="banner">
+    <nav aria-label="Main Navigation">
+      <ul id="nav-links">
+        <li><button data-target="dashboard" class="nav-btn">Dashboard</button></li>
+        <li><button data-target="add-edit" class="nav-btn">Add/Edit</button></li>
+        <li><button data-target="view-records" class="nav-btn">Records</button></li>
+        <li><button data-target="about" class="nav-btn">About</button></li>
+        <li><button data-target="settings" class="nav-btn">Settings</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- ADD / EDIT -->
+    <section id="add-edit" class="page" aria-labelledby="add-edit-title">
+      <h2 id="add-edit-title">Add or Edit Your Transactions</h2>
+      <form id="record-form" novalidate>
+        <label for="desc">Description</label>
+        <input type="text" id="desc" name="description" required aria-required="true" placeholder="e.g., Lunch">
+
+        <label for="amount">Amount ($)</label>
+        <input type="text" inputmode="decimal" id="amount" name="amount" required aria-required="true" placeholder="e.g., 12">
+
+        <label for="category">Category</label>
+        <select id="category" name="category" required aria-required="true">
+            <option value="">--Select--</option>
+            <option>Food</option>
+            <option>Transport</option>
+            <option>Fees</option>
+            <option>Entertainment</option>
+            <option>Books</option>         
+            <option>Other</option>
+        </select>
+
+        <div id="new-category-field" style="display: none;">
+            <label for="new-category">New Category Name</label>
+            <input type="text" id="new-category" name="newCategory" placeholder="e.g., Clothing">
+        </div>
+
+        <label for="date">Date</label>
+        <input type="date" id="date" name="date" required aria-required="true">
+
+        <div class="form-actions">
+          <button type="submit" id="save-btn">Save</button>
+          <button type="reset" id="clear-btn">Clear</button>
+          <button type="button" id="export-json-btn">Export to studentfinance.json</button>
+          <button type="button" id="import-json-btn">Import .json</button>
+          <input type="file" id="import-json-file" accept=".json" style="display:none;">
+        </div>
+
+        <div id="form-error" role="alert" aria-live="assertive" class="visually-important"></div>
+      </form>
+    </section>
+
+    <!-- THE RECORDS -->
+    <section id="view-records" class="page" aria-labelledby="view-records-title">
+      <h2 id="view-records-title">Transaction Records</h2>
+
+      <div class="controls">
+        <label for="search-input">Regex search</label>
+        <input id="search-input" placeholder="Type a regex or text (toggle i for case-insensitive)">
+        <label><input type="checkbox" id="search-ignore-case" checked> Case-insensitive</label>
+
+        <label for="sort-select">Sort</label>
+        <select id="sort-select" aria-label="Sort records">
+          <option value="date_desc">Date ↓</option>
+          <option value="date_asc">Date ↑</option>
+          <option value="amount_desc">Amount ↓</option>
+          <option value="amount_asc">Amount ↑</option>
+          <option value="desc_az">Description A→Z</option>
+          <option value="desc_za">Description Z→A</option>
+        </select>
+
+        <button id="clear-all" class="danger">Clear All</button>
+      </div>
+
+      <div id="general-message" role="status" aria-live="polite" class="visually-important"></div>
+
+      <p id="no-records-message" class="muted" style="display:none;">No transactions recorded yet.</p>
+
+      <div class="table-wrap" role="region" aria-label="Transaction table">
+        <table id="records-table" class="records" aria-describedby="records-desc">
+          <caption id="records-desc">All transactions with inline edit and delete actions</caption>
+          <thead>
+            <tr>
+              <th scope="col">Description</th>
+              <th scope="col">Amount ($)</th>
+              <th scope="col">Category</th>
+              <th scope="col">Date</th>
+              <th scope="col">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="records-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- DASHBOARD SECTION -->
+    <section id="dashboard" class="page" aria-labelledby="dashboard-title">
+      <h2 id="dashboard-title">Spending Dashboard</h2>
+
+      <div class="stats" id="stats-container" role="region" aria-live="polite"></div>
+
+      <p id="chart-message" class="muted" style="text-align:center"></p>
+
+      <h3>Spending by Category (Pie Chart)</h3>
+      <div class="chart-container">
+        <canvas id="spendingPieChart" height="200"></canvas>
+      </div>
+
+    </section>
+
+    <!-- ABOUT PAGE -->
+    <section id="about" class="page" aria-labelledby="about-title">
+      <h2 id="about-title">About</h2>
+      <p>The Student Finance Tracker helps students manage spending in a timely manner.</p>
+      <p>Created by <strong>Melyssa</strong>.</p>
+      <ul>
+        <li>GitHub: <a href="https://github.com/Melyssa-Ingabe" target="_blank" rel="noopener">Melyssa-Ingabe</a></li>
+        <li>Email: <a href="m.mbayire@alustudent.com">m.mbayire@alustudent.com</a></li>
+      </ul>
+    </section>
+
+    <section id="settings" class="page" aria-labelledby="settings-heading">
+      <h2 id="settings-heading">Settings</h2>
+      
+      <div class="settings-group">
+        <h3>Appearance</h3>
+        <label class="toggle-switch">
+          <input type="checkbox" id="dark-mode-toggle">
+          <span class="slider"></span>
+          <span class="label-text">Dark Mode</span>
+        </label>
+      </div>
+
+      <div class="settings-group">
+        <h3>Data Management</h3>
+        <button id="export-btn">Export Data</button>
+        <button id="import-btn">Import Data</button>
+        <button id="clear-btn" class="danger">Clear All Records</button>
+        <input type="file" id="import-file" accept="application/json" hidden>
+      </div>
+
+      <div id="settings-message" role="status" aria-live="polite" class="aria-message"></div>
+    </section>
+
+  </main>
+
+  <footer role="contentinfo" class="site-footer">
+    <div class="container">
+      <small>Student Finance Tracker • Melyssa</small>
+    </div>
+  </footer>
+
+  <!-- Chart -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Module entry -->
+  <script type="module" src="scripts/ui.js"></script>
+</body>
+</html>

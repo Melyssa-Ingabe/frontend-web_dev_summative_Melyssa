@@ -1,0 +1,12 @@
+[
+  {"id":"txn_001","description":"Lunch","amount":12,"category":"Food","date":"2025-09-25","createdAt":"2025-09-25T12:00:00Z","updatedAt":"2025-09-25T12:00:00Z"},
+  {"id":"txn_002","description":"Textbooks","amount":89.99,"category":"Books","date":"2025-09-23","createdAt":"2025-09-23T09:20:00Z","updatedAt":"2025-09-23T09:20:00Z"},
+  {"id":"txn_003","description":"Cab fare","amount":45,"category":"Transport","date":"2025-09-20","createdAt":"2025-09-20T08:00:00Z","updatedAt":"2025-09-20T08:00:00Z"},
+  {"id":"txn_004","description":"Coffee","amount":8.75,"category":"Entertainment","date":"2025-09-28","createdAt":"2025-09-28T18:00:00Z","updatedAt":"2025-09-28T18:00:00Z"},
+  {"id":"txn_005","description":"Park entry","amount":0.5,"category":"Other","date":"2025-09-15","createdAt":"2025-09-15T10:00:00Z","updatedAt":"2025-09-15T10:00:00Z"},
+  {"id":"txn_006","description":"Tuition","amount":3500,"category":"Fees","date":"2025-08-01","createdAt":"2025-08-01T07:30:00Z","updatedAt":"2025-08-01T07:30:00Z"},
+  {"id":"txn_007","description":"Croissant","amount":0.05,"category":"Food","date":"2025-10-01","createdAt":"2025-10-01T12:00:00Z","updatedAt":"2025-10-01T12:00:00Z"},
+  {"id":"txn_008","description":"Textbooks","amount":120.5,"category":"Books","date":"2025-07-15","createdAt":"2025-07-15T14:00:00Z","updatedAt":"2025-07-15T14:00:00Z"},
+  {"id":"txn_009","description":"Cab fare","amount":7.25,"category":"Transport","date":"2025-10-06","createdAt":"2025-10-06T22:00:00Z","updatedAt":"2025-10-06T22:00:00Z"},
+  {"id":"txn_010","description":"Smoothie","amount":3.0,"category":"Entertainment","date":"2025-10-08","createdAt":"2025-10-08T09:00:00Z","updatedAt":"2025-10-08T09:00:00Z"}
+]
